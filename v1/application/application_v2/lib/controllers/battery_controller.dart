@@ -1,13 +1,11 @@
 import 'dart:async';
-
 import 'package:flutter/foundation.dart';
-
 import '../services/phone/phone_battery_service.dart';
 
 class BatteryController extends ChangeNotifier {
   BatteryController(this._battery) {
     _refresh();
-    _timer = Timer.periodic(const Duration(seconds: 15), (_) => _refresh());
+    _timer = Timer.periodic(const Duration(seconds: 2), (_) => _refresh());
   }
 
   final PhoneBatteryService _battery;

@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
-
-import '../services/ble/esp32_service.dart';
+import '../services/esp32/esp32_service.dart';
 
 enum CommandStatus { idle, sending }
 
@@ -9,22 +8,15 @@ class ChargingController extends ChangeNotifier {
 
   final Esp32Service _esp32;
 
-  /// Physical relay / charging-path state.
   bool pathEnabled = false;
-
-  /// Actual charging state derived from INA219 current — NOT the same as
-  /// [pathEnabled]; the path can be enabled while the phone isn't drawing
-  /// enough current to count as actively charging.
   bool charging = false;
-
   int chargingLimit = 80;
 
   CommandStatus status = CommandStatus.idle;
   String? lastError;
-  String? statusMessage;
 
-  // Guards against sending stop_charging repeatedly once the limit is hit.
-  bool _autoStopTriggered = false;
+  bool autoStopTriggered = false;
+  bool autoStopCompleted = false;
 
   void updateFromLiveSample({
     required bool pathEnabled,
@@ -35,32 +27,32 @@ class ChargingController extends ChangeNotifier {
     this.charging = charging;
     this.chargingLimit = chargingLimit;
 
-    // Reset the guard once the path is no longer enabled (e.g. user
-    // manually restarted charging after an auto-stop).
-    if (!pathEnabled) _autoStopTriggered = false;
-
+    if (!pathEnabled) {
+      autoStopTriggered = false;
+    }
     notifyListeners();
   }
 
   Future<void> refreshFromDevice() async {
     try {
       final s = await _esp32.getDeviceStatus();
-      pathEnabled = s.relayState;
+      pathEnabled = s.pathEnabled;
       charging = s.charging;
-      if (s.chargingLimit != null) chargingLimit = s.chargingLimit!;
+      chargingLimit = s.chargingLimit;
       notifyListeners();
-    } catch (_) {
-      // Best-effort refresh; live stream remains the source of truth.
-    }
+    } catch (_) {}
   }
 
   Future<void> start() async {
     status = CommandStatus.sending;
     lastError = null;
+    autoStopCompleted = false;
     notifyListeners();
+
     try {
       await _esp32.startCharging();
-      _autoStopTriggered = false;
+      pathEnabled = true;
+      autoStopTriggered = false;
       await refreshFromDevice();
     } catch (e) {
       lastError = 'Could not start charging: $e';
@@ -74,8 +66,11 @@ class ChargingController extends ChangeNotifier {
     status = CommandStatus.sending;
     lastError = null;
     notifyListeners();
+
     try {
       await _esp32.stopCharging();
+      pathEnabled = false;
+      charging = false;
       await refreshFromDevice();
     } catch (e) {
       lastError = 'Could not stop charging: $e';
@@ -89,34 +84,35 @@ class ChargingController extends ChangeNotifier {
     final previous = chargingLimit;
     chargingLimit = percentage;
     notifyListeners();
+
     try {
       await _esp32.setChargingLimit(percentage);
     } catch (e) {
       chargingLimit = previous;
-      lastError = 'Could not update charging limit: $e';
+      lastError = 'Could not set charging limit: $e';
       notifyListeners();
     }
   }
 
-  /// Called whenever a fresh phone battery percentage is available.
-  /// Sends stop_charging exactly once per charging session when the
-  /// configured limit is reached — never repeatedly on every update.
-  Future<void> evaluateAutoStop(int? batteryPercentage) async {
+  Future<void> evaluateAutoStop({
+    required int? batteryPercentage,
+    required bool autoStopEnabled,
+  }) async {
+    if (!autoStopEnabled) return;
     if (batteryPercentage == null) return;
     if (!pathEnabled) return;
-    if (_autoStopTriggered) return;
+    if (autoStopTriggered) return;
 
     if (batteryPercentage >= chargingLimit) {
-      _autoStopTriggered = true;
-      statusMessage =
-          'Charging stopped — battery reached the selected $chargingLimit% limit.';
+      autoStopTriggered = true;
+      autoStopCompleted = true;
       notifyListeners();
       await stop();
     }
   }
 
-  void clearStatusMessage() {
-    statusMessage = null;
+  void dismissAutoStopAlert() {
+    autoStopCompleted = false;
     notifyListeners();
   }
 }
