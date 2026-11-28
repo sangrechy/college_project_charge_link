@@ -91,11 +91,11 @@ For now, I have built the **Smart Charge Box and its charging telemetry system**
 
 ## 📂 Repository
 
-The project is organized into versioned directories.
+The project implementation is organized inside the `system/` directory.
 
-For the **hardware pinouts, wiring, firmware, Flutter app, APK and BLE details**, go to the **v1 README**:
+For the **hardware pinouts, wiring, firmware, Flutter app, APK and BLE details**, go to the **system README**:
 
-👉 [**Go to v1 README**](v1/README.md)
+👉 [**Go to system README**](system/README.md)
 
-All the detailed setup and implementation are available inside `v1/`.
+All the detailed setup and implementation are available inside `system/`.
 
