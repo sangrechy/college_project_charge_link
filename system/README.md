@@ -27,14 +27,6 @@ system/
 │   │   └── ChargeLink-v3-release.apk # Standalone pre-compiled Android release APK
 │   ├── application_v2/               # Current Flutter mobile application (v2.0.0)
 │   └── application_v1/               # Previous iteration (v1.0.0)
-├── docs/
-│   ├── esp32_api.md                  # ESP32 BLE protocol & GATT specification
-│   ├── flowcharts.pdf                # Architectural flow charts
-│   ├── presentations/
-│   │   ├── review_1.pdf              # Project review presentation (PDF)
-│   │   └── review_1.pptx             # Project review presentation (PPTX)
-│   └── media/
-│       └── demo_sim.mp4              # Demonstration video
 ├── firmware/
 │   ├── README.md                     # Hardware pinout, wiring & flashing guide
 │   ├── SmartChargeBox/               # ESP32 Arduino firmware (v1.0.1)
