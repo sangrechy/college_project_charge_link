@@ -91,11 +91,8 @@ For now, I have built the **Smart Charge Box and its charging telemetry system**
 
 ## 📂 Repository
 
-The project implementation is organized inside the `system/` directory.
+The project is organized into:
 
-For the **hardware pinouts, wiring, firmware, Flutter app, APK and BLE details**, go to the **system README**:
-
-👉 [**Go to system README**](system/README.md)
-
-All the detailed setup and implementation are available inside `system/`.
+- 👉 [**System Implementation (`system/`)**](system/README.md) — Hardware pinouts, wiring, ESP32 firmware, Flutter mobile app, APK, and audio resources.
+- 📄 [**Documentation (`docs/`)**](docs/) — ESP32 BLE API spec, flowcharts, project review presentations, and demo video.
 
