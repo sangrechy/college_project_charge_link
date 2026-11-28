@@ -12,6 +12,42 @@ ChargeLink works as an **intelligent middle layer** between the charger and phon
 
 ---
 
+## 📱 App UI
+
+<div align="center">
+
+<table>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/c719ba1c-530e-41d8-a853-e4ba6a0a6e1e" width="200" alt="ChargeLink UI 1" /></td>
+    <td><img src="https://github.com/user-attachments/assets/1fad308f-9c3b-4574-91ca-c43e157272a1" width="200" alt="ChargeLink UI 2" /></td>
+    <td><img src="https://github.com/user-attachments/assets/781edabb-526f-4415-a9af-0e98d5fa4d23" width="200" alt="ChargeLink UI 3" /></td>
+    <td><img src="https://github.com/user-attachments/assets/091af093-890c-4ca0-a3d0-80c8286d8d36" width="200" alt="ChargeLink UI 4" /></td>
+  </tr>
+</table>
+
+</div>
+
+---
+
+## 📸 Current Setup
+
+<div align="center">
+
+<img src="https://github.com/user-attachments/assets/b3eb91c9-eb70-4900-81a0-c56a11329bae" width="840" alt="ChargeLink Setup" />
+
+<table>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/01f41ecf-b757-4bf8-a08a-82f25afcca6a" width="233" alt="ChargeLink Hardware 1" /></td>
+    <td><img src="https://github.com/user-attachments/assets/ea918293-95b5-4f8a-a7a9-1f13126c8bc9" width="233" alt="ChargeLink Hardware 2" /></td>
+    <td><img src="https://github.com/user-attachments/assets/98b622d8-6f2c-44d4-88b2-8e5a7d85db9c" width="233" alt="ChargeLink Hardware 3" /></td>
+    <td><img src="https://github.com/user-attachments/assets/414ec06d-ce05-4336-8a7d-456bef959f8c" width="131" alt="ChargeLink Hardware 4" /></td>
+  </tr>
+</table>
+
+</div>
+
+---
+
 ## 🌟 What I'm Trying to Do
 
 The main goal of ChargeLink is to make a smart inline box that can:
@@ -53,40 +89,6 @@ For now, I have built the **Smart Charge Box and its charging telemetry system**
 - **Physical Buttons** — Manual control
 - **SD Card (Optional)** — Charging data logging
 
----
-## 📸 Current Setup
-
-<div align="center">
-
-<img src="https://github.com/user-attachments/assets/b3eb91c9-eb70-4900-81a0-c56a11329bae" width="850" alt="ChargeLink Setup" />
-
-<br><br>
-
-<img src="https://github.com/user-attachments/assets/01f41ecf-b757-4bf8-a08a-82f25afcca6a" width="300" alt="ChargeLink Hardware 1" />
-<img src="https://github.com/user-attachments/assets/ea918293-95b5-4f8a-a7a9-1f13126c8bc9" width="300" alt="ChargeLink Hardware 2" />
-<img src="https://github.com/user-attachments/assets/98b622d8-6f2c-44d4-88b2-8e5a7d85db9c" width="300" alt="ChargeLink Hardware 3" />
-
-<br><br>
-
-<img src="https://github.com/user-attachments/assets/414ec06d-ce05-4336-8a7d-456bef959f8c" width="400" alt="ChargeLink Hardware 4" />
-
-</div>
----
-
-## 🎥 UI
-
-<div align="center">
-
-<table>
-  <tr>
-    <td><img width="250" alt="u1" src="https://github.com/user-attachments/assets/c719ba1c-530e-41d8-a853-e4ba6a0a6e1e" /></td>
-    <td><img width="250" alt="u2" src="https://github.com/user-attachments/assets/1fad308f-9c3b-4574-91ca-c43e157272a1" /></td>
-    <td><img width="250" alt="u3" src="https://github.com/user-attachments/assets/781edabb-526f-4415-a9af-0e98d5fa4d23" /></td>
-    <td><img width="250" alt="u4" src="https://github.com/user-attachments/assets/091af093-890c-4ca0-a3d0-80c8286d8d36" /></td>
-  </tr>
-</table>
-
-</div>
 ---
 
 ## 📂 Repository
