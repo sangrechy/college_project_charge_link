@@ -4,8 +4,8 @@ A college engineering project delivering an intelligent charging management and 
 
 ## 📱 Prebuilt Android APK
 
-You can download and install the latest standalone release build directly:
-- **[ChargeLink-v3-release.apk](application/apks/ChargeLink-v3-release.apk)** (v3.0.0, Release Mode, 46.5 MB)
+You can download and install the latest standalone release build directly from GitHub Releases:
+- **[ChargeLink-v3-release.apk](https://github.com/sangrechy/college_project_charge_link/releases/download/v3.0.0/ChargeLink-v3-release.apk)** ([v3.0.0 Release](https://github.com/sangrechy/college_project_charge_link/releases/tag/v3.0.0), Release Mode, 46.5 MB)
 
 ---
 
@@ -23,8 +23,6 @@ ChargeLink bridges physical charging hardware with an intuitive mobile dashboard
 ```text
 system/
 ├── application/
-│   ├── apks/
-│   │   └── ChargeLink-v3-release.apk # Standalone pre-compiled Android release APK
 │   ├── application_v2/               # Current Flutter mobile application (v2.0.0)
 │   └── application_v1/               # Previous iteration (v1.0.0)
 ├── firmware/
@@ -47,7 +45,7 @@ system/
 ## 🚀 Getting Started
 
 ### Install Prebuilt APK
-1. Download [ChargeLink-v3-release.apk](application/apks/ChargeLink-v3-release.apk) to your Android device.
+1. Download [ChargeLink-v3-release.apk](https://github.com/sangrechy/college_project_charge_link/releases/download/v3.0.0/ChargeLink-v3-release.apk) to your Android device.
 2. Open the file and allow "Install unknown apps" if prompted.
 3. Grant Nearby Devices (BLE) permissions when prompted.
 

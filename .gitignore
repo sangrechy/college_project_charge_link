@@ -15,8 +15,8 @@
 **/android/app/debug/
 **/android/app/profile/
 **/android/app/release/
+*.apk
 **/*.apk
-!**/apks/*.apk
 **/*.aab
 **/*.jks
 **/*.keystore
